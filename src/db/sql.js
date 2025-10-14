@@ -4,10 +4,10 @@ import mysql from 'mysql2';
 
 // Create a connection
 const connection = mysql.createConnection({
-  host: 'localhost',
-  user: 'root',
-  password: 'abhinav84094@',
-  database: 'products'
+  host: process.env.host,
+  user: process.env.user,
+  password: process.env.password,
+  database: process.env.database,
 });
 
 // Connect to the database
