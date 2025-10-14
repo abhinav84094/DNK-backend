@@ -25,7 +25,14 @@ app.use((err, req, res, next) => {
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-app.use(cors());
+
+const corsOptions = {
+  origin: 'https://abhinav84094.github.io',
+  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  credentials: true // if you're using cookies/auth
+};
+
+app.use(cors(corsOptions));
 
 // Use built-in body parsers only once
 app.use(express.json());
